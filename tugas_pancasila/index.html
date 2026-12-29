@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pancasila — Ruang Pelajaran &amp; Kuis Kebangsaan</title>
+  <meta name="description" content="Pelajari sejarah, filosofi lambang, makna, dan pengamalan lima sila Pancasila bernuansa emas dan merah pusaka Nusantara, lengkap dengan kartu hafalan 3D, kuis berwaktu opsional, dan piagam digital." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23fbf6e8' stroke='%238f171a' stroke-width='4'/%3E%3Cpath d='M16 14 H48 V33 C48 44 39 50 32 53 C25 50 16 44 16 33 Z' fill='%231c150b' stroke='%23c49222' stroke-width='3'/%3E%3Cpolygon points='32,21 35,29 43,29 36.5,34 39,42 32,37 25,42 27.5,34 21,29 29,29' fill='%23e8c868'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pita merah pusaka & emas di bagian paling atas -->
+  <div class="pita-atas" aria-hidden="true"></div>
+
+  <!-- Bagian Pembuka -->
+  <header class="hero">
+    <div class="wadah hero-isi">
+      <div class="hero-teks">
+        <div class="identitas-atas">
+          <span class="garis-identitas" aria-hidden="true"></span>
+          <span>Pendidikan Kebangsaan Indonesia</span>
+        </div>
+
+        <h1>Memahami Pancasila Secara Dekat &amp; Bermakna</h1>
+
+        <p class="hero-deskripsi">
+          Jelajahi kisah lahirnya dasar negara, arti setiap lambang pada perisai, kartu hafalan cepat, serta contoh pengamalan lima sila. Setelah itu, uji pemahamanmu melalui kuis kebangsaan berpiagam digital.
+        </p>
+
+        <!-- Tepat 2 Tombol Utama -->
+        <div class="dua-tombol-utama" role="group" aria-label="Pilih alat utama">
+          <button id="btnPelajaran" class="tombol-utama tombol-pelajaran" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/>
+              <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5A2.5 2.5 0 0 1 22 21V5.5Z"/>
+            </svg>
+            <span>Pelajaran Pancasila</span>
+          </button>
+
+          <button id="btnKuis" class="tombol-utama tombol-kuis" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
+              <path d="M12 17h.01"/>
+            </svg>
+            <span>Mulai Kuis</span>
+          </button>
+        </div>
+
+        <!-- Kutipan Tokoh Bangsa (berganti halus) -->
+        <figure class="kutipan-hero" aria-live="polite">
+          <blockquote id="teksKutipan">“Pancasila adalah dasar yang di atasnya kita dirikan negara Indonesia Merdeka yang kekal dan abadi.”</blockquote>
+          <figcaption id="sumberKutipan">— Ir. Soekarno, Pidato 1 Juni 1945</figcaption>
+        </figure>
+      </div>
+
+      <!-- Stempel / Lencana Perisai Pancasila Bergaya Cetak Klasik (tanpa efek kilau sintetis) -->
+      <div class="hero-perisai-wrap">
+        <div class="lencana-wadah">
+          <svg class="perisai-svg" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lencana klasik Perisai Pancasila dengan lima lambang sila yang dapat diklik">
+            <defs>
+              <linearGradient id="emasCetak" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c9992b"/>
+                <stop offset="50%" stop-color="#9e7114"/>
+                <stop offset="100%" stop-color="#b8861c"/>
+              </linearGradient>
+              <linearGradient id="kertasLencana" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffcf3"/>
+                <stop offset="100%" stop-color="#f2e6cb"/>
+              </linearGradient>
+              <clipPath id="potongPerisai">
+                <path d="M48 52 H212 V145 C212 197 166 228 130 242 C94 228 48 197 48 145 Z"/>
+              </clipPath>
+              <path id="busurAtas" d="M 36,144 A 104,104 0 0,1 244,144"/>
+            </defs>
+
+            <!-- Lingkaran Lencana / Stempel Resmi Klasik -->
+            <circle cx="140" cy="144" r="129" fill="url(#kertasLencana)" stroke="#8f171a" stroke-width="2.4"/>
+            <circle cx="140" cy="144" r="122" fill="none" stroke="#b4821e" stroke-width="1.2" stroke-dasharray="2.6 3.4"/>
+            <circle cx="140" cy="144" r="117" fill="none" stroke="#d5be8f" stroke-width="1"/>
+            <circle cx="140" cy="144" r="97" fill="none" stroke="#e4d2aa" stroke-width="0.9"/>
+
+            <!-- Teks lengkung klasik di bagian atas lencana -->
+            <text font-family="Georgia, serif" font-size="8.8" font-weight="700" letter-spacing="2.4" fill="#8f171a" text-anchor="middle">
+              <textPath href="#busurAtas" startOffset="50%">PANCASILA · REPUBLIK INDONESIA</textPath>
+            </text>
+
+            <!-- Ornamen wajik merah-emas kiri dan kanan -->
+            <polygon points="24,144 29,139 34,144 29,149" fill="#8f171a"/>
+            <polygon points="246,144 251,139 256,144 251,149" fill="#8f171a"/>
+
+            <!-- Perisai Pancasila Proporsional di Tengah Lencana -->
+            <g transform="translate(46.4, 52) scale(0.72)">
+              <!-- Bingkai luar emas & garis merah pusaka tipis -->
+              <path d="M36 40 H224 V147 C224 206 172 241 130 257 C88 241 36 206 36 147 Z" fill="url(#emasCetak)" stroke="#261b0d" stroke-width="1.8"/>
+              <path d="M42 46 H218 V146 C218 201 169 234 130 249 C91 234 42 201 42 146 Z" fill="#1c150c"/>
+
+              <!-- Isi 4 Kuadran Resmi (sudut pandang pengamat) -->
+              <g clip-path="url(#potongPerisai)">
+                <!-- Kiri Atas: Sila 4 - Kepala Banteng (Merah Pusaka) -->
+                <g class="kuadran-klik" data-sila="4" data-info="Sila ke-4 · Kepala Banteng" tabindex="0" role="button" aria-label="Buka materi Sila ke-4 Kepala Banteng">
+                  <rect x="46" y="50" width="84" height="94" fill="#921a1d"/>
+                  <g transform="translate(56, 62) scale(0.95)">
+                    <path d="M20 26 C11 22 6 12 10 2 C11 11 18 16 27 19" fill="#18130d" stroke="#efe3c6" stroke-width="0.9" stroke-linejoin="round"/>
+                    <path d="M48 26 C57 22 62 12 58 2 C57 11 50 16 41 19" fill="#18130d" stroke="#efe3c6" stroke-width="0.9" stroke-linejoin="round"/>
+                    <path d="M19 29 L11 31 L16 37 Z" fill="#18130d" stroke="#d9bc7a" stroke-width="0.7"/>
+                    <path d="M49 29 L57 31 L52 37 Z" fill="#18130d" stroke="#d9bc7a" stroke-width="0.7"/>
+                    <path d="M21 20 C25 16 43 16 47 20 L50 32 L46 47 C43 54 38 58 34 58 C30 58 25 54 22 47 L18 32 Z" fill="#18130d" stroke="#d9bc7a" stroke-width="0.9"/>
+                    <path d="M23 32 L29 33.5 L26.5 36 Z" fill="#f3e6c8"/>
+                    <path d="M45 32 L39 33.5 L41.5 36 Z" fill="#f3e6c8"/>
+                    <path d="M24 46 C24 41 44 41 44 46 C44 53 39 56 34 56 C29 56 24 53 24 46 Z" fill="#efe3c6"/>
+                    <ellipse cx="30" cy="48.5" rx="2" ry="2.6" transform="rotate(-14 30 48.5)" fill="#18130d"/>
+                    <ellipse cx="38" cy="48.5" rx="2" ry="2.6" transform="rotate(14 38 48.5)" fill="#18130d"/>
+                  </g>
+                </g>
+
+                <!-- Kanan Atas: Sila 3 - Pohon Beringin (Putih Gading) -->
+                <g class="kuadran-klik" data-sila="3" data-info="Sila ke-3 · Pohon Beringin" tabindex="0" role="button" aria-label="Buka materi Sila ke-3 Pohon Beringin">
+                  <rect x="130" y="50" width="84" height="94" fill="#fbf5e6"/>
+                  <g transform="translate(141, 61) scale(0.96)">
+                    <path d="M32 6 C23 6 16 11 14 18 C8 19 4 26 8 33 C5 37 9 43 16 42 C22 44 42 44 48 42 C55 43 59 37 56 33 C60 26 56 19 50 18 C48 11 41 6 32 6 Z" fill="#18472c"/>
+                    <path d="M32 10 C24 10 19 14 17 20 C12 21 9 27 13 33 C17 37 47 37 51 33 C55 27 52 21 47 20 C45 14 40 10 32 10 Z" fill="#256b43"/>
+                    <path d="M29 37 L28 57 L21 62 M35 37 L36 57 L43 62 M32 37 L32 61" stroke="#47331e" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                    <path d="M18 41 C17 48 15 54 13 58 M23 41 C22 47 21 52 19 56 M41 41 C42 47 43 52 45 56 M46 41 C47 48 49 54 51 58" stroke="#5c4226" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+                  </g>
+                </g>
+
+                <!-- Kiri Bawah: Sila 5 - Padi dan Kapas (Putih Gading) -->
+                <g class="kuadran-klik" data-sila="5" data-info="Sila ke-5 · Padi dan Kapas" tabindex="0" role="button" aria-label="Buka materi Sila ke-5 Padi dan Kapas">
+                  <rect x="46" y="144" width="84" height="100" fill="#fbf5e6"/>
+                  <g transform="translate(55, 152) scale(0.95)">
+                    <path d="M38 64 C16 52 11 26 26 6" fill="none" stroke="#9e7114" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M22 10 Q14 9 13 15 Q20 15 22 10 Z" fill="#c9992b" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M23 15 Q30 10 31 17 Q25 18 23 15 Z" fill="#dfb64c" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M18 21 Q10 21 10 28 Q17 27 18 21 Z" fill="#c9992b" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M19 25 Q26 21 28 28 Q21 29 19 25 Z" fill="#dfb64c" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M18 33 Q10 34 11 41 Q18 39 18 33 Z" fill="#c9992b" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M20 36 Q28 33 29 40 Q22 41 20 36 Z" fill="#dfb64c" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M22 45 Q14 48 16 54 Q23 51 22 45 Z" fill="#c9992b" stroke="#7d560d" stroke-width="0.6"/>
+                    <path d="M26 48 Q34 45 34 52 Q28 53 26 48 Z" fill="#dfb64c" stroke="#7d560d" stroke-width="0.6"/>
+
+                    <path d="M38 64 C59 52 63 27 49 9" fill="none" stroke="#1e5635" stroke-width="2.2" stroke-linecap="round"/>
+                    <g transform="translate(50, 14)">
+                      <path d="M-5 2 Q0 7 5 2" fill="#1e5635"/>
+                      <circle cx="-2.8" cy="-1.2" r="3" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="2.8" cy="-1.2" r="3" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="0" cy="-3.4" r="3" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                    </g>
+                    <g transform="translate(56, 26)">
+                      <path d="M-5 2 Q0 7 5 2" fill="#1e5635"/>
+                      <circle cx="-2.8" cy="-1.2" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="2.8" cy="-1.2" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="0" cy="-3.5" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                    </g>
+                    <g transform="translate(55, 39)">
+                      <path d="M-5 2 Q0 7 5 2" fill="#1e5635"/>
+                      <circle cx="-2.8" cy="-1.2" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="2.8" cy="-1.2" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="0" cy="-3.5" r="3.1" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                    </g>
+                    <g transform="translate(49, 51)">
+                      <path d="M-4.6 2 Q0 6.6 4.6 2" fill="#1e5635"/>
+                      <circle cx="-2.5" cy="-1" r="2.8" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="2.5" cy="-1" r="2.8" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                      <circle cx="0" cy="-3.2" r="2.8" fill="#fffdf7" stroke="#2c6e44" stroke-width="0.9"/>
+                    </g>
+                    <!-- Pita pengikat merah-emas -->
+                    <path d="M31 61 H45 L47 68 L38 65 L29 68 Z" fill="#8f171a" stroke="#d4a73c" stroke-width="0.8"/>
+                  </g>
+                </g>
+
+                <!-- Kanan Bawah: Sila 2 - Rantai Emas (Merah Pusaka) -->
+                <g class="kuadran-klik" data-sila="2" data-info="Sila ke-2 · Rantai Emas" tabindex="0" role="button" aria-label="Buka materi Sila ke-2 Rantai Emas">
+                  <rect x="130" y="144" width="84" height="100" fill="#921a1d"/>
+                  <g transform="translate(169, 189) scale(0.84)">
+                    <rect x="-7" y="-27" width="14" height="14" rx="2" fill="none" stroke="#2d190b" stroke-width="5.6"/>
+                    <rect x="-7" y="-27" width="14" height="14" rx="2" fill="none" stroke="#e5c15f" stroke-width="3.2"/>
+                    <rect x="-7" y="13" width="14" height="14" rx="2" fill="none" stroke="#2d190b" stroke-width="5.6"/>
+                    <rect x="-7" y="13" width="14" height="14" rx="2" fill="none" stroke="#e5c15f" stroke-width="3.2"/>
+                    <rect x="-27" y="-7" width="14" height="14" rx="2" fill="none" stroke="#2d190b" stroke-width="5.6"/>
+                    <rect x="-27" y="-7" width="14" height="14" rx="2" fill="none" stroke="#e5c15f" stroke-width="3.2"/>
+                    <rect x="13" y="-7" width="14" height="14" rx="2" fill="none" stroke="#2d190b" stroke-width="5.6"/>
+                    <rect x="13" y="-7" width="14" height="14" rx="2" fill="none" stroke="#e5c15f" stroke-width="3.2"/>
+                    <circle cx="14.5" cy="-14.5" r="7" fill="none" stroke="#2d190b" stroke-width="5.4"/>
+                    <circle cx="14.5" cy="-14.5" r="7" fill="none" stroke="#c9992b" stroke-width="3.1"/>
+                    <circle cx="14.5" cy="14.5" r="7" fill="none" stroke="#2d190b" stroke-width="5.4"/>
+                    <circle cx="14.5" cy="14.5" r="7" fill="none" stroke="#c9992b" stroke-width="3.1"/>
+                    <circle cx="-14.5" cy="14.5" r="7" fill="none" stroke="#2d190b" stroke-width="5.4"/>
+                    <circle cx="-14.5" cy="14.5" r="7" fill="none" stroke="#c9992b" stroke-width="3.1"/>
+                    <circle cx="-14.5" cy="-14.5" r="7" fill="none" stroke="#2d190b" stroke-width="5.4"/>
+                    <circle cx="-14.5" cy="-14.5" r="7" fill="none" stroke="#c9992b" stroke-width="3.1"/>
+                  </g>
+                </g>
+
+                <!-- Garis khatulistiwa tebal & pembagi vertikal -->
+                <line x1="130" y1="50" x2="130" y2="244" stroke="#18120a" stroke-width="3.6"/>
+                <line x1="46" y1="144" x2="214" y2="144" stroke="#18120a" stroke-width="8"/>
+              </g>
+
+              <!-- Perisai Tengah: Sila 1 - Bintang Emas Berfaset Klasik -->
+              <g class="kuadran-klik" data-sila="1" data-info="Sila ke-1 · Bintang Emas" tabindex="0" role="button" aria-label="Buka materi Sila ke-1 Bintang Emas">
+                <path d="M96 108 H164 V145 C164 166 147 180 130 186 C113 180 96 166 96 145 Z" fill="url(#emasCetak)" stroke="#1b1409" stroke-width="1.4"/>
+                <path d="M101 113 H159 V144 C159 162 144 174 130 179 C116 174 101 162 101 144 Z" fill="#130f0a"/>
+                <g transform="translate(130, 145)">
+                  <polygon points="0,0 0,-23 5.5,-7.6" fill="#f7e29a"/>
+                  <polygon points="0,0 -5.5,-7.6 0,-23" fill="#b48018"/>
+                  <polygon points="0,0 21.9,-7.1 8.9,2.9" fill="#f7e29a"/>
+                  <polygon points="0,0 5.5,-7.6 21.9,-7.1" fill="#c38e1f"/>
+                  <polygon points="0,0 13.5,18.6 0,9.4" fill="#e2ba52"/>
+                  <polygon points="0,0 8.9,2.9 13.5,18.6" fill="#946810"/>
+                  <polygon points="0,0 -13.5,18.6 -8.9,2.9" fill="#ecd073"/>
+                  <polygon points="0,0 0,9.4 -13.5,18.6" fill="#9e7012"/>
+                  <polygon points="0,0 -21.9,-7.1 -5.5,-7.6" fill="#f7e29a"/>
+                  <polygon points="0,0 -8.9,2.9 -21.9,-7.1" fill="#b07b16"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Pita gulung klasik (scroll ribbon) di bagian bawah -->
+            <g>
+              <!-- Ujung pita kiri & kanan (ekor walet) -->
+              <path d="M22 254 L54 246 L54 272 L22 278 L31 266 Z" fill="#6f1114" stroke="#2a1609" stroke-width="1"/>
+              <path d="M258 254 L226 246 L226 272 L258 278 L249 266 Z" fill="#6f1114" stroke="#2a1609" stroke-width="1"/>
+              <!-- Bayangan lipatan bawah -->
+              <polygon points="48,266 58,272 58,264" fill="#460a0c"/>
+              <polygon points="232,266 222,272 222,264" fill="#460a0c"/>
+              <!-- Badan pita utama -->
+              <path d="M46 242 Q140 256 234 242 L234 268 Q140 282 46 268 Z" fill="#8f171a" stroke="#d4a73c" stroke-width="1.6"/>
+              <path d="M50 246 Q140 259 230 246" fill="none" stroke="#e9c96c" stroke-width="0.7" opacity="0.7"/>
+              <text x="140" y="264" font-family="Georgia, serif" font-size="10.8" font-weight="700" letter-spacing="1.6" fill="#fff7df" text-anchor="middle">
+                BHINNEKA TUNGGAL IKA
+              </text>
+            </g>
+          </svg>
+
+          <div id="infoPerisai" class="perisai-keterangan">Arahkan kursor atau klik tiap lambang sila</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <!-- ==================== ALAT 1: RUANG PELAJARAN ==================== -->
+    <section id="alatPelajaran" class="alat-panel aktif" aria-labelledby="judulPelajaran">
+      <div class="judul-bagian">
+        <div>
+          <div class="label-alat">Alat 1 · Ruang Belajar</div>
+          <h2 id="judulPelajaran">Pelajaran Lima Sila Pancasila</h2>
+          <p class="subjudul-bagian">Pilih sila di bawah ini — atau klik langsung lambangnya pada lencana perisai — untuk membuka makna, kartu hafalan 3D, studi kasus ringan, dan contoh pengamalan.</p>
+        </div>
+
+        <div class="kartu-progres" aria-live="polite">
+          <div class="progres-teks">
+            <span>Progres Belajar</span>
+            <span id="teksProgres">0 / 5 sila</span>
+          </div>
+          <div id="medaliProgres" class="medali-progres" aria-hidden="true"></div>
+          <div class="jalur-progres">
+            <div id="isiProgres" class="isi-progres"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pemilih 5 Sila -->
+      <div id="daftarSila" class="daftar-sila" role="tablist" aria-label="Daftar lima sila Pancasila"></div>
+
+      <!-- Kartu Materi Detail -->
+      <article id="kartuMateri" class="kartu-materi" aria-live="polite"></article>
+
+      <!-- Sejarah Interaktif & Kedudukan -->
+      <div class="grid-bawah-pelajaran">
+        <div class="kartu-info">
+          <h3>Sejarah Lahirnya Pancasila</h3>
+          <p>Klik tiap peristiwa untuk membaca ringkasan tokoh dan keputusan pentingnya.</p>
+          <div id="linimasaInteraktif" class="linimasa"></div>
+        </div>
+
+        <div class="kartu-info">
+          <h3>Kedudukan &amp; Fungsi Pancasila</h3>
+          <p>Peran mendasar Pancasila dalam kehidupan berbangsa dan bernegara.</p>
+
+          <div class="daftar-kedudukan">
+            <div class="poin-kedudukan">
+              <strong>Dasar Negara</strong>
+              <span>Landasan penyelenggaraan pemerintahan dan arah kebijakan nasional.</span>
+            </div>
+            <div class="poin-kedudukan">
+              <strong>Pandangan Hidup Bangsa</strong>
+              <span>Pedoman sikap, budi pekerti, dan cara bermasyarakat sehari-hari.</span>
+            </div>
+            <div class="poin-kedudukan">
+              <strong>Sumber dari Segala Sumber Hukum</strong>
+              <span>Setiap peraturan perundang-undangan wajib selaras dengan nilai Pancasila.</span>
+            </div>
+            <div class="poin-kedudukan">
+              <strong>Pemersatu Nusantara</strong>
+              <span>Mengikat keberagaman suku, bahasa, adat, dan agama dalam satu rumah besar.</span>
+            </div>
+          </div>
+
+          <div class="kotak-garuda-fakta">
+            <strong>Makna Jumlah Bulu Garuda Pancasila</strong>
+            <div class="angka-garuda">
+              <div><b>17</b><span>Tiap Sayap</span></div>
+              <div><b>8</b><span>Bulu Ekor</span></div>
+              <div><b>19</b><span>Pangkal Ekor</span></div>
+              <div><b>45</b><span>Bulu Leher</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALAT 2: KUIS KEBANGSAAN ==================== -->
+    <section id="alatKuis" class="alat-panel" aria-labelledby="judulKuis">
+      <div class="judul-bagian">
+        <div>
+          <div class="label-alat">Alat 2 · Uji Pemahaman</div>
+          <h2 id="judulKuis">Kuis Kebangsaan Pancasila</h2>
+          <p class="subjudul-bagian">Pilih paket soal dan mode waktu sesuai kenyamananmu. Di akhir sesi, buat dan simpan piagam emas–merah digital atas namamu sendiri.</p>
+        </div>
+      </div>
+
+      <div class="wadah-kuis">
+        <div class="kartu-kuis">
+          <!-- Layar 1: Persiapan Kuis -->
+          <div id="layarMulaiKuis" class="kuis-pembuka">
+            <h3>Siap Menguji Pemahamanmu?</h3>
+            <p>Tersedia 20 soal terkurasi seputar sejarah, lambang negara, lima sila, serta studi kasus sehari-hari lengkap dengan pembahasan langsung.</p>
+
+            <div class="pilih-paket" role="radiogroup" aria-label="Pilih paket soal kuis">
+              <button type="button" class="kartu-paket dipilih" data-paket="ringkas" role="radio" aria-checked="true">
+                <strong>Paket Ringkas</strong>
+                <span>6 soal pilihan · Latihan cepat untuk pemanasan.</span>
+              </button>
+              <button type="button" class="kartu-paket" data-paket="standar" role="radio" aria-checked="false">
+                <strong>Paket Standar</strong>
+                <span>10 soal acak · Proporsi seimbang semua topik.</span>
+              </button>
+              <button type="button" class="kartu-paket" data-paket="lengkap" role="radio" aria-checked="false">
+                <strong>Paket Lengkap</strong>
+                <span>20 soal seluruhnya · Tantangan tuntas.</span>
+              </button>
+            </div>
+
+            <div class="pengaturan-kuis">
+              <label class="saklar-opsi">
+                <input type="checkbox" id="cekWaktu" />
+                <span>Aktifkan batas waktu (20 detik/soal)</span>
+              </label>
+              <label class="saklar-opsi">
+                <input type="checkbox" id="cekSuara" checked />
+                <span>Efek nada lembut (gamelan pentatonis)</span>
+              </label>
+            </div>
+
+            <button id="btnMulaiSesiKuis" type="button" class="tombol-aksi-kuis">Mulai Kerjakan Kuis</button>
+            <div id="infoRekor" class="info-rekor">Belum ada nilai tersimpan. Mulailah percobaan pertamamu!</div>
+          </div>
+
+          <!-- Layar 2: Pertanyaan Berlangsung -->
+          <div id="layarSoalKuis" class="sembunyi">
+            <div class="kuis-kepala">
+              <div class="kuis-meta">
+                <span id="posisiSoal">Soal 1 dari 10</span>
+                <div class="meta-tengah">
+                  <span id="tagTopik" class="tag-topik">Sila ke-1</span>
+                  <span id="lencanaStreak" class="lencana-streak sembunyi">Beruntun 0×</span>
+                </div>
+                <div class="meta-kanan">
+                  <span id="angkaTimer" class="angka-timer sembunyi">20 dtk</span>
+                  <span id="skorSementara">Benar: 0</span>
+                </div>
+              </div>
+              <div class="jalur-progres">
+                <div id="progresKuis" class="isi-progres"></div>
+              </div>
+              <div id="jalurTimer" class="jalur-timer sembunyi">
+                <div id="isiTimer" class="isi-timer"></div>
+              </div>
+            </div>
+
+            <div class="kuis-badan">
+              <h3 id="teksSoal" class="teks-soal"></h3>
+              <div id="daftarPilihan" class="daftar-pilihan"></div>
+              <div id="kotakPembahasan" class="kotak-pembahasan" aria-live="polite">
+                <div id="statusPembahasan" class="status-pembahasan"></div>
+                <p id="isiPembahasan"></p>
+              </div>
+            </div>
+
+            <div class="kuis-kaki">
+              <span class="petunjuk-tombol">Pintasan: tombol A–D untuk menjawab · Enter untuk lanjut</span>
+              <button id="btnSoalBerikut" type="button" class="tombol-aksi-kuis sembunyi">Soal Berikutnya</button>
+            </div>
+          </div>
+
+          <!-- Layar 3: Hasil & Piagam Digital -->
+          <div id="layarHasilKuis" class="kuis-hasil sembunyi">
+            <div class="hasil-atas">
+              <div class="cincin-skor">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#ebe1c8" stroke-width="10"/>
+                  <circle id="lingkarSkor" cx="60" cy="60" r="52" fill="none" stroke="#8f171a" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+                </svg>
+                <div class="cincin-angka">
+                  <strong id="angkaSkorAkhir">0</strong>
+                  <span id="rasioBenar">0 / 10 benar</span>
+                </div>
+              </div>
+
+              <div>
+                <div id="predikatHasil" class="predikat-hasil">Evaluasi Selesai</div>
+                <h3 id="judulHasil">Terus Semangat Belajar!</h3>
+                <p id="pesanHasil"></p>
+                <div id="statistikStreak" class="stat-streak"></div>
+              </div>
+            </div>
+
+            <!-- Pembuat Piagam Penghargaan Digital -->
+            <div class="kotak-piagam">
+              <h4>Piagam Pencapaian Kuis</h4>
+              <p>Tulis namamu untuk membuat dan mengunduh piagam penghargaan bernuansa emas dan merah pusaka dalam format gambar.</p>
+              <div class="baris-input-piagam">
+                <input id="inputNamaPeserta" type="text" maxlength="40" placeholder="Masukkan nama lengkapmu..." aria-label="Nama untuk piagam" />
+                <button id="btnBuatPiagam" type="button" class="tombol-merah">Unduh Piagam (PNG)</button>
+              </div>
+              <canvas id="kanvasPiagam" width="1200" height="760" class="pratinjau-piagam sembunyi" aria-label="Pratinjau piagam penghargaan Pancasila"></canvas>
+            </div>
+
+            <div class="evaluasi-topik">
+              <h4>Capaian per Topik</h4>
+              <div id="daftarTopikHasil"></div>
+            </div>
+
+            <div id="tinjauanWrap" class="tinjauan-wrap sembunyi">
+              <h4>Pembahasan Soal yang Perlu Ditinjau</h4>
+              <div id="daftarTinjauan" class="daftar-tinjauan"></div>
+            </div>
+
+            <div class="aksi-hasil">
+              <button id="btnUlangiKuis" type="button" class="tombol-aksi-kuis">Ulangi Kuis</button>
+              <button id="btnKembaliPelajaran" type="button" class="tombol-sekunder">Pelajari Materi Kembali</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wadah footer-isi">
+      <div>
+        <div class="footer-nama">Pancasila — Dasar Negara Republik Indonesia</div>
+        <div>Disusun mengacu pada Pembukaan UUD 1945 dan UU No. 24 Tahun 2009.</div>
+      </div>
+      <div class="footer-semboyan">Belajar · Pahami · Amalkan</div>
+    </div>
+  </footer>
+
+  <div id="percikanWrap" class="percikan-wrap" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
